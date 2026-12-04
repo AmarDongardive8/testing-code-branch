@@ -49,3 +49,11 @@ def test2(value : int):
         return {"result": result}
 
     raise UserNoteFound(f"Please Enter Correct Value {value}")
+
+
+
+def payment(amount):
+    return {
+        "amount": amount,
+        "status": "Payment successful"
+    }

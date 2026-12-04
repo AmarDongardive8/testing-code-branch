@@ -49,3 +49,11 @@ def test2(value : int):
         return {"result": result}
 
     raise UserNoteFound(f"Please Enter Correct Value {value}")
+
+
+def login(username, password):
+
+    if username == "admin" and password == "admin123":
+        return {"message": "Login successful"}
+
+    return {"message": "Invalid credentials"}

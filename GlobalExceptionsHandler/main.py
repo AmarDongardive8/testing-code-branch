@@ -57,3 +57,9 @@ def payment(amount):
         "amount": amount,
         "status": "Payment successful"
     }
+def login(username, password):
+
+    if username == "admin" and password == "admin123":
+        return {"message": "Login successful"}
+
+    return {"message": "Invalid credentials"}

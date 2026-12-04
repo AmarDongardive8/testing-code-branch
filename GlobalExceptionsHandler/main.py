@@ -40,20 +40,7 @@ async def UsernotFoundHandler(request,exc):
         status_code=404,
         content= {"message": str(exc)}
     )
-# -------------------------------------------------------------------------------------------
 
-
-class ValueEror(Exception):
-    pass
-
-@app.exception_handler(ValueEror)
-async def ValueError(req,exc):
-    return JSONResponse(
-        status_code=401,
-        content={
-            "message": str(exc)
-        }
-    )
 
 @app.get("/test2")
 def test2(value : int):
@@ -64,18 +51,12 @@ def test2(value : int):
     raise UserNoteFound(f"Please Enter Correct Value {value}")
 
 
-@app.get("/payment/{amount}")
-def payment(amount:int):
-    if amount <= 0:
-        print("ok")
-        raise ValueEror("Please Enter Correct Amount!!!")
+
+def payment(amount):
     return {
         "amount": amount,
         "status": "Payment successful"
     }
-
-
-
 def login(username, password):
 
     if username == "admin" and password == "admin123":
